@@ -1,0 +1,44 @@
+﻿<Window x:Class="StrigidaeFlightJournal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Strigidae Flight Journal"
+        Width="1000"
+        Height="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F4F6">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="0,0,0,1">
+            <DockPanel Margin="20,0">
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="Strigidae Flight Journal"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#111827"/>
+                    <TextBlock Text="Electronic pilot logbook"
+                               FontSize="12"
+                               Foreground="#6B7280"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Контент -->
+        <Border Grid.Row="1"
+                Margin="20"
+                Background="White"
+                CornerRadius="12"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1">
+            <ContentControl x:Name="MainContent"/>
+        </Border>
+    </Grid>
+</Window>

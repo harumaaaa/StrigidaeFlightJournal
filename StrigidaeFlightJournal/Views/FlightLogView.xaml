@@ -1,0 +1,229 @@
+﻿<UserControl x:Class="StrigidaeFlightJournal.Views.FlightLogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Журнал полётов"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#111827"/>
+                <TextBlock Text="{Binding PilotName}"
+                           Foreground="#6B7280"
+                           Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding EditModeText}"
+                           Foreground="#2563EB"
+                           Margin="0,6,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <TextBlock Text="Налёт:"
+                           Foreground="#6B7280"
+                           VerticalAlignment="Center"
+                           Margin="0,0,6,0"/>
+                <TextBlock Text="{Binding TotalHours, StringFormat={}{0:0.##} ч}"
+                           FontWeight="SemiBold"
+                           Foreground="#111827"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0"/>
+
+                <Button Content="Выйти"
+                        Padding="12,6"
+                        Background="Transparent"
+                        BorderBrush="#E5E7EB"
+                        BorderThickness="1"
+                        Foreground="#111827"
+                        Command="{Binding LogoutCommand}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Основная часть -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель: форма -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="18">
+                <StackPanel>
+                    <TextBlock Text="Форма записи"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#111827"/>
+                    <TextBlock Text="Заполните данные полёта"
+                               Foreground="#6B7280"
+                               Margin="0,6,0,14"/>
+
+                    <TextBlock Text="Дата" Foreground="#374151"/>
+                    <DatePicker SelectedDate="{Binding NewDate}" Margin="0,6,0,12"/>
+
+                    <TextBlock Text="Тип ВС" Foreground="#374151"/>
+                    <TextBox Text="{Binding NewAircraftType}" Height="36" Margin="0,6,0,12" Padding="10"/>
+
+                    <TextBlock Text="Вылет" Foreground="#374151"/>
+                    <TextBox Text="{Binding NewDeparture}" Height="36" Margin="0,6,0,12" Padding="10"/>
+
+                    <TextBlock Text="Прилёт" Foreground="#374151"/>
+                    <TextBox Text="{Binding NewArrival}" Height="36" Margin="0,6,0,12" Padding="10"/>
+
+                    <TextBlock Text="Длительность (часы)" Foreground="#374151"/>
+                    <TextBox Text="{Binding NewDurationHours}" Height="36" Margin="0,6,0,14" Padding="10"/>
+
+                    <!-- Кнопки: добавление / сохранение / отмена -->
+                    <Button Content="Добавить"
+                            Height="40"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontWeight="SemiBold"
+                            Command="{Binding AddFlightCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Content="Сохранить изменения"
+                            Height="40"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontWeight="SemiBold"
+                            Command="{Binding SaveEditCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Content="Отменить"
+                            Height="40"
+                            Margin="0,10,0,0"
+                            Background="Transparent"
+                            BorderBrush="#2563EB"
+                            BorderThickness="1"
+                            Foreground="#2563EB"
+                            FontWeight="SemiBold"
+                            Command="{Binding CancelEditCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Правая панель: таблица + кнопки -->
+            <Border Grid.Column="2"
+                    Background="White"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Заголовок + кнопки -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="История полётов"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#111827"
+                                   VerticalAlignment="Center"/>
+
+                        <Button Grid.Column="1"
+                                Content="Редактировать"
+                                Padding="12,6"
+                                Margin="0,0,10,0"
+                                Background="Transparent"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                Foreground="#111827"
+                                Command="{Binding StartEditCommand}"/>
+
+                        <Button Grid.Column="2"
+                                Content="Удалить"
+                                Padding="12,6"
+                                Background="#DC2626"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Command="{Binding DeleteFlightCommand}"/>
+                    </Grid>
+
+                    <!-- Таблица -->
+                    <DataGrid Grid.Row="2"
+                              ItemsSource="{Binding Flights}"
+                              SelectedItem="{Binding SelectedFlight, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              GridLinesVisibility="None"
+                              RowHeaderWidth="0"
+                              HeadersVisibility="Column"
+                              BorderBrush="#E5E7EB"
+                              BorderThickness="1"
+                              Background="White">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=d}" Width="110"/>
+                            <DataGridTextColumn Header="ВС" Binding="{Binding AircraftType}" Width="110"/>
+                            <DataGridTextColumn Header="Вылет" Binding="{Binding Departure}" Width="*"/>
+                            <DataGridTextColumn Header="Прилёт" Binding="{Binding Arrival}" Width="*"/>
+                            <DataGridTextColumn Header="Часы" Binding="{Binding DurationHours, StringFormat={}{0:0.##}}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
